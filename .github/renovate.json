@@ -1,7 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
-  "gitAuthor": "Markis Taylor <m@rkis.net>",
+  "extends": ["github>markis/renovate-config"],
   "timezone": "America/Los_Angeles",
   "schedule": ["before 6am on Monday"],
   "prConcurrentLimit": 3,
