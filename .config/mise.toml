@@ -1,0 +1,10 @@
+# Tool pins for local development and CI: the single source of truth.
+#
+# CI (markis/.github hk-check.yml via .github/workflows/check.yml) installs
+# exactly these versions with jdx/mise-action and runs the steps in
+# .config/hk.pkl, so the pre-commit hook, `hk check` and CI agree. Bump
+# versions here only; Renovate's mise manager opens the bump PRs.
+[tools]
+hk = "2.19.0"
+hadolint = "2.14.0"
+"aqua:rhysd/actionlint" = "1.7.12"

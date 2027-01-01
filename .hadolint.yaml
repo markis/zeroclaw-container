@@ -1,0 +1,3 @@
+# Only errors fail the check for now; the existing Containerfile warnings
+# (pipefail, unpinned apt/pip packages) are still printed.
+failure-threshold: error
