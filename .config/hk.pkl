@@ -1,0 +1,21 @@
+/// hk config: the pre-commit hook, `hk check` and CI (markis/.github
+/// hk-check.yml) all run these steps, with tool versions pinned in
+/// .config/mise.toml. See https://hk.jdx.dev.
+amends "package://github.com/jdx/hk/releases/download/v2.19.0/hk@2.19.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.19.0/hk@2.19.0#/Builtins.pkl"
+
+local linters = new Mapping {
+  ["hadolint"] = (Builtins.hadolint) { glob = List("Containerfile") }
+  ["actionlint"] = Builtins.actionlint
+}
+
+steps = linters
+
+// Checks only: the hook reports problems and changes nothing. Tests are left
+// to `hk check` and CI to keep commits fast.
+hooks {
+  ["pre-commit"] {
+    fix = false
+    steps = linters
+  }
+}
