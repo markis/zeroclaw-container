@@ -95,7 +95,7 @@ the `renovate.json` config is compatible with both.
 
 ## Customization
 
-Edit `.github/renovate.json` to:
+Edit `.github/renovate.json5` to:
 
 - Change auto-merge rules
 - Add new tools (add a `customManagers` entry with a regex matching the Containerfile line)
@@ -121,7 +121,7 @@ Add a customManager matching the version pattern in the Containerfile:
 **Renovate not creating PRs:**
 - Check the workflow run logs in Actions tab → "Renovate"
 - Verify `RENOVATE_TOKEN` has `repo` and `workflow` scopes
-- Ensure `.github/renovate.json` is valid JSON
+- Ensure `.github/renovate.json5` is valid JSON
 
 **Auto-merge not working:**
 - Verify "Allow auto-merge" is enabled in repo settings
